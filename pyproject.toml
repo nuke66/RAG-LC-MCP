@@ -1,0 +1,14 @@
+[project]
+name = "RAG-LC-MCP"
+version = "0.1.0"
+description = "MCP server providing RAG retrieval tools"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "docker>=7.1.0",
+    "python-dotenv>=1.0.1",
+    "fastmcp",
+    "openai>=1.101.0",
+    "pandas>=2.3.2",
+    "requests>=2.32.5",
+]
