@@ -11,6 +11,8 @@ services:
   server:
     build:
       context: .
+    depends_on:
+      - chroma
     env_file:
       - .env
     ports:
@@ -19,6 +21,22 @@ services:
       - ./shared_data:/app/shared_data
     environment:
       - TZ=Australia/Sydney
+
+  chroma:
+    image: chromadb/chroma:0.5.18
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to
@@ -47,8 +65,8 @@ services:
 #       interval: 10s
 #       timeout: 5s
 #       retries: 5
-# volumes:
-#   db-data:
+volumes:
+  chroma-data:
 # secrets:
 #   db-password:
 #     file: db/password.txt
