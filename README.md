@@ -2,6 +2,17 @@
 MCP server providing RAG document retrival tools.  Built in Python, runs on Docker, uses fastMCP, implements Langchain for ingestion/vectorizing into Postgres DB
 
 
+activate the venv (for running .ipynb scripts)
+```
+.\.venv\Scripts\Activate.ps1
+```
+
+Ran into windows issues trying to run locally, easier to run on container
+```
+docker compose exec server python ingest_langchain.py --input shared_data/docs
+```
+
+
 ---
 Windows install instructions:
 
@@ -50,7 +61,7 @@ Put in the following config
         "mcp-remote@latest",
         "http://localhost:8007/mcp",
         "--transport",
-        "http",
+        "http-first",
         "--allow-http",
         "--request-timeout",
         "60000"
@@ -74,7 +85,7 @@ If you set `AUTH_TOKEN` in `.env`, append it to the MCP URL as a query param:
         "mcp-remote@latest",
         "http://localhost:8007/mcp?token=YOUR_TOKEN",
         "--transport",
-        "http",
+        "http-first",
         "--allow-http",
         "--request-timeout",
         "60000"
